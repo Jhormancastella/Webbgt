@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Cel Bogotá - Catálogo de Celulares</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/dipv76dpn/image/upload/v1776703331/IMG-20260420-WA0025.jpg_wqfen0.png">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #dc2626;
+            --primary-dark: #b91c1c;
+            --secondary: #25D366;
+            --secondary-dark: #128C7E;
+            --bg-light: #f5f7fb;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+            --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+            --shadow-lg: 0 20px 40px rgba(0,0,0,0.12);
+            --radius: 24px;
+            --radius-lg: 36px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            background: var(--card-bg);            backdrop-filter: blur(12px);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            border-radius: 14px;
+            background: white;
+            padding: 4px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .brand h1 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.4px;
+        }
+
+        .brand p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;        }
+
+        /* Language Toggle */
+        .lang-toggle {
+            display: flex;
+            background: #f1f5f9;
+            border-radius: 30px;
+            padding: 4px;
+            border: 1px solid var(--border-color);
+        }
+
+        .lang-btn {
+            padding: 6px 14px;
+            border: none;
+            background: none;
+            border-radius: 26px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text-muted);
+        }
+
+        .lang-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Admin Lock Button */
+        .admin-lock {
+            background: #f1f5f9;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: 1px solid var(--border-color);
+            color: #475569;
+            font-size: 1.2rem;
+        }
+
+        .admin-lock:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+            box-shadow: var(--shadow-md);
+        }
+        /* ========== CARRUSEL ========== */
+        .carousel-section {
+            margin: 36px 0 52px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            flex-shrink: 0;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* ========== WELCOME TEXT ========== */
+        .welcome-text {
+            text-align: center;
+            margin: 24px 0 40px;
+            font-size: 1.15rem;
+            color: var(--text-dark);
+            font-weight: 500;
+            padding: 0 20px;
+        }
+
+        /* ========== CATÁLOGO ========== */
+        .catalogo h2 {
+            font-size: 1.85rem;
+            font-weight: 700;
+            margin-bottom: 32px;
+            letter-spacing: -0.5px;
+            border-left: 5px solid var(--primary);            padding-left: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 30px;
+            margin-bottom: 70px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 210px;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-img::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(220,38,38,0.08) 0%, transparent 70%);
+            animation: pulse 3s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(0.8); opacity: 0.5; }
+            50% { transform: scale(1); opacity: 0.8; }
+        }
+
+        .product-img img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 22px 20px 26px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+            line-height: 1.3;
+        }
+
+        .product-price {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 8px 0 14px;
+        }
+
+        .product-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+
+        .btn-whatsapp {            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 12px 0;
+            width: 100%;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .btn-whatsapp:hover {
+            background: var(--secondary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        /* ========== FOOTER & MAPA ========== */
+        .footer {
+            background: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            padding: 40px 0 30px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            align-items: start;
+        }
+
+        .footer-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-info p, .footer-info a {
+            color: var(--text-muted);
+            font-size: 0.95rem;            line-height: 1.7;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-info a:hover {
+            color: var(--primary);
+        }
+
+        .map-container {
+            width: 100%;
+            height: 200px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            margin-top: 12px;
+            background: #e2e8f0;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            border-radius: 16px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 24px;
+            margin-top: 24px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* ========== MODALES ========== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(6px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;            padding: 20px;
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 850px;
+            max-height: 90vh;
+            border-radius: var(--radius-lg);
+            padding: 28px 32px 36px;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: color 0.2s;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-modal:hover {
+            background: #f1f5f9;
+            color: var(--primary);
+        }
+
+        .modal-title {
+            font-size: 1.9rem;            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .modal-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        /* Login Modal Styles */
+        .login-form {
+            max-width: 420px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
+        }
+
+        .btn-primary {            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.3);
+        }
+
+        .error-msg {
+            color: #ef4444;
+            font-size: 0.85rem;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .error-msg.show {
+            display: block;
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* Admin Panel Tabs */
+        .admin-tabs {
+            display: flex;
+            gap: 8px;
+            margin: 24px 0;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            background: #f1f5f9;
+            border: none;
+            padding: 10px 22px;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 40px;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .tab-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .tab-pane {
+            display: none;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .tab-pane.active-pane {
+            display: block;
+        }
+
+        /* Admin Product List */
+        .product-item-admin {
+            background: #f8fafc;
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s;
+        }
+
+        .product-item-admin:hover {
+            transform: translateX(4px);
+            border-color: var(--primary);
+        }
+
+        .product-item-admin strong {            color: var(--text-dark);
+            font-size: 1.05rem;
+        }
+
+        .product-item-admin small {
+            color: var(--text-muted);
+            display: block;
+            margin-top: 4px;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-edit, .btn-delete {
+            padding: 8px 18px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .btn-edit {
+            background: #fbbf24;
+            color: #1e293b;
+        }
+
+        .btn-edit:hover {
+            background: #f59e0b;
+        }
+
+        .btn-delete {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #dc2626;
+        }
+
+        .btn-add-img {
+            background: #3b82f6;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;            font-weight: 500;
+            margin-top: 8px;
+            transition: background 0.2s;
+        }
+
+        .btn-add-img:hover {
+            background: #2563eb;
+        }
+
+        .img-preview {
+            width: 60px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-left: 10px;
+            vertical-align: middle;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e293b;
+            color: white;
+            padding: 14px 24px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            z-index: 2000;
+            box-shadow: var(--shadow-lg);
+            animation: toastIn 0.3s ease, toastOut 0.3s ease 2.7s forwards;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+
+        @keyframes toastOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+
+        /* Responsive */        @media (max-width: 768px) {
+            .container { padding: 0 16px; }
+            .brand h1 { font-size: 1.4rem; }
+            .carousel-slide img { height: 260px; }
+            .productos-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+            .modal-content { padding: 24px 20px 30px; }
+            .admin-tabs { flex-direction: column; align-items: flex-start; }
+            .tab-btn { width: 100%; text-align: left; }
+            .footer-content { grid-template-columns: 1fr; }
+            .map-container { height: 180px; }
+        }
+
+        @media (max-width: 480px) {
+            .carousel-slide img { height: 200px; }
+            .product-title { font-size: 1.2rem; }
+            .product-price { font-size: 1.4rem; }
+            .btn-whatsapp { padding: 10px 0; font-size: 0.9rem; }
+        }
+
+        /* Loading State */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+        }
+
+        .loading i {
+            font-size: 2rem;
+            animation: spin 1s linear infinite;
+            color: var(--primary);
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+    </style>
+</head><body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo-area">
+                <img class="logo-img" src="https://res.cloudinary.com/dipv76dpn/image/upload/v1776703331/IMG-20260420-WA0025.jpg_wqfen0.png" 
+                     alt="Logo Cel Bogotá" 
+                     onerror="this.onerror=null; this.src='https://placehold.co/200x200/DC2626/white?text=CB';">
+                <div class="brand">
+                    <h1 data-i18n="brand_name">Cel Bogotá</h1>
+                    <p data-i18n="brand_tagline">Tu mejor aliado en tecnología</p>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <!-- Language Toggle -->
+                <div class="lang-toggle">
+                    <button class="lang-btn active" data-lang="es" onclick="setLanguage('es')">ES</button>
+                    <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+                </div>
+                <!-- Admin Lock -->
+                <div class="admin-lock" id="adminLockBtn" title="Acceso Admin">
+                    <i class="fas fa-lock"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Carrusel Automático -->
+        <section class="carousel-section">
+            <div class="carousel-container">
+                <div class="carousel-track" id="carouselTrack"></div>
+            </div>
+        </section>
+
+        <!-- Eslogan / Bienvenida -->
+        <div class="welcome-text" id="sloganDisplay" data-i18n="welcome_default">✨ Calidad y confianza en cada equipo ✨</div>
+
+        <!-- Catálogo de Productos -->
+        <section class="catalogo">
+            <h2><i class="fas fa-fire"></i> <span data-i18n="featured_title">Nuestros destacados</span></h2>
+            <div class="productos-grid" id="productosContainer">
+                <!-- Productos cargados dinámicamente -->
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER con Google Maps -->
+    <footer class="footer">        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h4><i class="fas fa-store"></i> <span data-i18n="contact_title">Contáctanos</span></h4>
+                    <p><i class="fas fa-map-marker-alt"></i> <span id="footerAddress">Cra 93D #138D - 19, Bogotá</span></p>
+                    <p>
+                        <i class="fab fa-whatsapp"></i> 
+                        <a href="https://wa.me/573236999706" id="footerPhone" target="_blank">+57 323 699 9706</a>
+                    </p>
+                    <p><i class="fab fa-facebook"></i> /CelBogotaOficial</p>
+                    <p><i class="fas fa-clock"></i> <span data-i18n="hours">Lun-Sáb: 9:00 AM - 7:00 PM</span></p>
+                </div>
+                <div class="footer-info">
+                    <h4><i class="fas fa-map"></i> <span data-i18n="location_title">Nuestra Ubicación</span></h4>
+                    <div class="map-container">
+                        <!-- Google Maps Embed - Reemplaza con tu API Key si es necesario -->
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.642095043642!2d-74.0720!3d4.7110!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f9bfd2da6cb2f%3A0x23b3bf960fe9440!2sBogot%C3%A1%2C%20Colombia!5e0!3m2!1ses!2sco!4v1234567890" 
+                            allowfullscreen="" 
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="currentYear">2026</span> Cel Bogotá - <span data-i18n="rights">Todos los derechos reservados</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DE LOGIN ADMIN -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content" style="max-width: 480px;">
+            <span class="close-modal" id="closeLoginBtn">&times;</span>
+            <h3 class="modal-title"><i class="fas fa-shield-alt"></i> <span data-i18n="admin_login">Acceso Administrativo</span></h3>
+            <p class="modal-subtitle" data-i18n="login_desc">Ingresa tus credenciales para gestionar el sitio</p>
+            
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="adminEmail"><i class="fas fa-envelope"></i> <span data-i18n="email_label">Correo electrónico</span></label>
+                    <input type="email" id="adminEmail" placeholder="admin@celbogota.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword"><i class="fas fa-key"></i> <span data-i18n="password_label">Contraseña</span></label>
+                    <input type="password" id="adminPassword" placeholder="••••••••" required>
+                </div>
+                <p class="error-msg" id="loginError" data-i18n="login_error">Credenciales incorrectas. Intenta de nuevo.</p>
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> <span data-i18n="login_button">Ingresar</span>                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL PANEL ADMIN -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeAdminBtn">&times;</span>
+            <h3 class="modal-title"><i class="fas fa-crown"></i> <span data-i18n="admin_panel">Panel Administrativo</span></h3>
+            <p class="modal-subtitle" data-i18n="admin_desc">Gestiona productos, contenido y configuración</p>
+            
+            <div class="admin-tabs">
+                <button class="tab-btn active" data-tab="productos">📦 <span data-i18n="tab_products">Productos</span></button>
+                <button class="tab-btn" data-tab="textos">✏️ <span data-i18n="tab_content">Contenido</span></button>
+                <button class="tab-btn" data-tab="carrusel">🖼️ <span data-i18n="tab_carousel">Carrusel</span></button>
+                <button class="tab-btn" data-tab="config">⚙️ <span data-i18n="tab_config">Configuración</span></button>
+            </div>
+
+            <!-- Pestaña: Productos -->
+            <div id="productosTab" class="tab-pane active-pane">
+                <div style="background: #f8fafc; padding: 20px; border-radius: 20px; margin-bottom: 24px;">
+                    <h4 style="margin-bottom: 16px;" data-i18n="add_product_title">➕ Agregar nuevo producto</h4>
+                    <div class="form-group">
+                        <label data-i18n="prod_name_label">Nombre del producto</label>
+                        <input type="text" id="prodNombre" placeholder="Ej: iPhone 15 Pro" data-i18n-placeholder="prod_name_ph">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="prod_price_label">Precio (COP)</label>
+                        <input type="text" id="prodPrecio" placeholder="$ 3.200.000" data-i18n-placeholder="prod_price_ph">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="prod_desc_label">Descripción</label>
+                        <textarea id="prodDesc" rows="2" placeholder="Características principales..." data-i18n-placeholder="prod_desc_ph"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="prod_img_label">URL de imagen (opcional)</label>
+                        <input type="url" id="prodImagen" placeholder="https://ejemplo.com/imagen.jpg" data-i18n-placeholder="prod_img_ph">
+                    </div>
+                    <button class="btn-primary" id="agregarProductoBtn">
+                        <i class="fas fa-plus"></i> <span data-i18n="add_product_btn">Agregar producto</span>
+                    </button>
+                </div>
+                
+                <h4 style="margin-bottom: 16px;" data-i18n="products_list_title">📋 Lista de productos</h4>
+                <div id="listaProductosAdmin"></div>
+            </div>
+
+            <!-- Pestaña: Contenido -->
+            <div id="textosTab" class="tab-pane">                <div class="form-group">
+                    <label data-i18n="slogan_label">Eslogan / Texto de bienvenida</label>
+                    <input type="text" id="editarSlogan" placeholder="Tu mensaje principal aquí">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="whatsapp_label">Número de WhatsApp (sin +57)</label>
+                    <input type="tel" id="editarWhatsapp" placeholder="3236999706">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="address_label">Dirección física</label>
+                    <input type="text" id="editarDireccion" placeholder="Cra 93D #138D - 19, Bogotá">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="hours_label">Horario de atención</label>
+                    <input type="text" id="editarHorario" placeholder="Lun-Sáb: 9:00 AM - 7:00 PM">
+                </div>
+                <button class="btn-primary" id="guardarTextosBtn">
+                    <i class="fas fa-save"></i> <span data-i18n="save_changes">Guardar cambios</span>
+                </button>
+            </div>
+
+            <!-- Pestaña: Carrusel -->
+            <div id="carruselTab" class="tab-pane">
+                <p style="margin-bottom: 16px; color: var(--text-muted);" data-i18n="carousel_help">
+                    Agrega URLs de imágenes para el carrusel automático. Se recomienda usar imágenes de 1200x400px.
+                </p>
+                <div id="imagenesCarruselList" style="margin-bottom: 20px;"></div>
+                <div class="form-group">
+                    <input type="url" id="nuevaImgCarrusel" placeholder="https://ejemplo.com/banner.jpg" data-i18n-placeholder="carousel_img_ph">
+                    <button id="agregarImgCarruselBtn" class="btn-add-img">
+                        <i class="fas fa-plus"></i> <span data-i18n="add_image_btn">Agregar imagen</span>
+                    </button>
+                </div>
+                <button id="resetCarruselDefault" class="btn-edit" style="margin-top: 16px;">
+                    <i class="fas fa-undo"></i> <span data-i18n="reset_carousel">Restablecer por defecto</span>
+                </button>
+            </div>
+
+            <!-- Pestaña: Configuración -->
+            <div id="configTab" class="tab-pane">
+                <div class="form-group">
+                    <label><i class="fas fa-language"></i> Idioma predeterminado</label>
+                    <select id="defaultLang">
+                        <option value="es">Español</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-map-marked-alt"></i> Coordenadas para Google Maps</label>
+                    <input type="text" id="mapCoords" placeholder="4.7110,-74.0720" value="4.7110,-74.0720">                    <small style="color: var(--text-muted); display: block; margin-top: 6px;" data-i18n="map_help">
+                        Formato: latitud,longitud. Obtén las coordenadas en Google Maps.
+                    </small>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-key"></i> <span data-i18n="change_password">Cambiar contraseña admin</span></label>
+                    <input type="password" id="newPassword" placeholder="Nueva contraseña">
+                </div>
+                <button class="btn-primary" id="guardarConfigBtn">
+                    <i class="fas fa-cog"></i> <span data-i18n="save_config">Guardar configuración</span>
+                </button>
+                
+                <hr style="margin: 24px 0; border: none; border-top: 1px solid var(--border-color);">
+                
+                <button class="btn-delete" id="logoutBtn" style="width: 100%;">
+                    <i class="fas fa-sign-out-alt"></i> <span data-i18n="logout_btn">Cerrar sesión</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== CONFIGURACIÓN Y DATOS ====================
+        const CONFIG = {
+            adminEmail: "admin@celbogota.com",
+            adminPassword: "CelBogota2026!", // ⚠️ En producción usar backend seguro
+            defaultLang: "es",
+            mapCoords: "4.7110,-74.0720",
+            whatsappDefault: "3236999706",
+            addressDefault: "Cra 93D #138D - 19, Bogotá",
+            hoursDefault: "Lun-Sáb: 9:00 AM - 7:00 PM"
+        };
+
+        // Traducciones completas
+        const translations = {
+            es: {
+                brand_name: "Cel Bogotá",
+                brand_tagline: "Tu mejor aliado en tecnología",
+                welcome_default: "✨ Calidad y confianza en cada equipo ✨",
+                featured_title: "Nuestros destacados",
+                contact_title: "Contáctanos",
+                location_title: "Nuestra Ubicación",
+                hours: "Lun-Sáb: 9:00 AM - 7:00 PM",
+                rights: "Todos los derechos reservados",
+                admin_login: "Acceso Administrativo",
+                login_desc: "Ingresa tus credenciales para gestionar el sitio",
+                email_label: "Correo electrónico",
+                password_label: "Contraseña",
+                login_error: "Credenciales incorrectas. Intenta de nuevo.",
+                login_button: "Ingresar",                admin_panel: "Panel Administrativo",
+                admin_desc: "Gestiona productos, contenido y configuración",
+                tab_products: "Productos",
+                tab_content: "Contenido",
+                tab_carousel: "Carrusel",
+                tab_config: "Configuración",
+                add_product_title: "➕ Agregar nuevo producto",
+                prod_name_label: "Nombre del producto",
+                prod_name_ph: "Ej: iPhone 15 Pro",
+                prod_price_label: "Precio (COP)",
+                prod_price_ph: "$ 3.200.000",
+                prod_desc_label: "Descripción",
+                prod_desc_ph: "Características principales...",
+                prod_img_label: "URL de imagen (opcional)",
+                prod_img_ph: "https://ejemplo.com/imagen.jpg",
+                add_product_btn: "Agregar producto",
+                products_list_title: "📋 Lista de productos",
+                slogan_label: "Eslogan / Texto de bienvenida",
+                whatsapp_label: "Número de WhatsApp (sin +57)",
+                address_label: "Dirección física",
+                hours_label: "Horario de atención",
+                save_changes: "Guardar cambios",
+                carousel_help: "Agrega URLs de imágenes para el carrusel automático. Se recomienda usar imágenes de 1200x400px.",
+                carousel_img_ph: "https://ejemplo.com/banner.jpg",
+                add_image_btn: "Agregar imagen",
+                reset_carousel: "Restablecer por defecto",
+                change_password: "Cambiar contraseña admin",
+                save_config: "Guardar configuración",
+                logout_btn: "Cerrar sesión",
+                map_help: "Formato: latitud,longitud. Obtén las coordenadas en Google Maps.",
+                consult_whatsapp: "Consultar por WhatsApp",
+                product_deleted: "Producto eliminado",
+                product_saved: "Producto guardado",
+                texts_updated: "Contenido actualizado",
+                image_added: "Imagen agregada",
+                image_deleted: "Imagen eliminada",
+                carousel_reset: "Carrusel restablecido",
+                config_saved: "Configuración guardada",
+                logged_out: "Sesión cerrada",
+                login_success: "¡Bienvenido! Acceso concedido",
+                required_fields: "Nombre y precio son requeridos",
+                invalid_url: "URL de imagen no válida",
+                empty_carousel: "Agrega al menos una imagen al carrusel"
+            },
+            en: {
+                brand_name: "Cel Bogotá",
+                brand_tagline: "Your best tech partner",
+                welcome_default: "✨ Quality and trust in every device ✨",
+                featured_title: "Featured Products",
+                contact_title: "Contact Us",                location_title: "Our Location",
+                hours: "Mon-Sat: 9:00 AM - 7:00 PM",
+                rights: "All rights reserved",
+                admin_login: "Admin Access",
+                login_desc: "Enter your credentials to manage the site",
+                email_label: "Email address",
+                password_label: "Password",
+                login_error: "Invalid credentials. Please try again.",
+                login_button: "Sign In",
+                admin_panel: "Admin Dashboard",
+                admin_desc: "Manage products, content and settings",
+                tab_products: "Products",
+                tab_content: "Content",
+                tab_carousel: "Carousel",
+                tab_config: "Settings",
+                add_product_title: "➕ Add new product",
+                prod_name_label: "Product name",
+                prod_name_ph: "Ex: iPhone 15 Pro",
+                prod_price_label: "Price (COP)",
+                prod_price_ph: "$ 3,200,000",
+                prod_desc_label: "Description",
+                prod_desc_ph: "Main features...",
+                prod_img_label: "Image URL (optional)",
+                prod_img_ph: "https://example.com/image.jpg",
+                add_product_btn: "Add product",
+                products_list_title: "📋 Products list",
+                slogan_label: "Slogan / Welcome message",
+                whatsapp_label: "WhatsApp number (without +57)",
+                address_label: "Physical address",
+                hours_label: "Business hours",
+                save_changes: "Save changes",
+                carousel_help: "Add image URLs for the auto carousel. Recommended size: 1200x400px.",
+                carousel_img_ph: "https://example.com/banner.jpg",
+                add_image_btn: "Add image",
+                reset_carousel: "Reset to default",
+                change_password: "Change admin password",
+                save_config: "Save settings",
+                logout_btn: "Logout",
+                map_help: "Format: latitude,longitude. Get coordinates from Google Maps.",
+                consult_whatsapp: "Chat on WhatsApp",
+                product_deleted: "Product deleted",
+                product_saved: "Product saved",
+                texts_updated: "Content updated",
+                image_added: "Image added",
+                image_deleted: "Image deleted",
+                carousel_reset: "Carousel reset",
+                config_saved: "Settings saved",
+                logged_out: "Logged out successfully",
+                login_success: "Welcome! Access granted",
+                required_fields: "Name and price are required",                invalid_url: "Invalid image URL",
+                empty_carousel: "Add at least one image to carousel"
+            }
+        };
+
+        // Datos iniciales
+        let productos = [
+            { id: 1, nombre: "iPhone 15 Pro", precio: "$ 3.800.000", descripcion: "Chip A17 Pro, cámara 48MP, titanio.", imagen: "https://placehold.co/400x300/DC2626/white?text=iPhone+15+Pro" },
+            { id: 2, nombre: "Samsung Galaxy S24 Ultra", precio: "$ 4.200.000", descripcion: "Pantalla AMOLED 2X, S Pen, IA integrada.", imagen: "https://placehold.co/400x300/2563eb/white?text=Galaxy+S24" },
+            { id: 3, nombre: "Xiaomi 13T Pro", precio: "$ 1.890.000", descripcion: "Cámara Leica, pantalla 144Hz, carga 120W.", imagen: "https://placehold.co/400x300/f59e0b/white?text=Xiaomi+13T" },
+            { id: 4, nombre: "Google Pixel 8", precio: "$ 2.450.000", descripcion: "Android puro, IA avanzada, cámara excepcional.", imagen: "https://placehold.co/400x300/7c3aed/white?text=Pixel+8" }
+        ];
+
+        let carruselImagenes = [
+            "https://images.pexels.com/photos/47261/pexels-photo-47261.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+            "https://images.pexels.com/photos/699122/pexels-photo-699122.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+            "https://images.pexels.com/photos/404280/pexels-photo-404280.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+            "https://images.pexels.com/photos/607812/pexels-photo-607812.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+            "https://images.pexels.com/photos/1092644/pexels-photo-1092644.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+        ];
+
+        let slogan = "✨ Calidad y confianza en cada equipo ✨";
+        let whatsappNumber = CONFIG.whatsappDefault;
+        let direccion = CONFIG.addressDefault;
+        let horario = CONFIG.hoursDefault;
+        let currentLang = CONFIG.defaultLang;
+        let isAdmin = false;
+
+        // Variables del carrusel
+        let currentIndex = 0;
+        let autoInterval;
+        let carouselTrack;
+
+        // ==================== FUNCIONES DE LOCALIZACIÓN ====================
+        function loadStorageData() {
+            try {
+                const stored = localStorage.getItem("celbogota_data");
+                if (stored) {
+                    const data = JSON.parse(stored);
+                    if (data.productos) productos = data.productos;
+                    if (data.carrusel) carruselImagenes = data.carrusel;
+                    if (data.slogan) slogan = data.slogan;
+                    if (data.whatsapp) whatsappNumber = data.whatsapp;
+                    if (data.direccion) direccion = data.direccion;
+                    if (data.horario) horario = data.horario;
+                    if (data.lang) currentLang = data.lang;
+                    if (data.mapCoords) CONFIG.mapCoords = data.mapCoords;
+                }
+            } catch (e) {
+                console.warn("Error cargando datos:", e);            }
+        }
+
+        function syncStorage() {
+            try {
+                localStorage.setItem("celbogota_data", JSON.stringify({
+                    productos, carruselImagenes, slogan, whatsappNumber, 
+                    direccion, horario, lang: currentLang, mapCoords: CONFIG.mapCoords
+                }));
+            } catch (e) {
+                console.warn("Error guardando datos:", e);
+            }
+        }
+
+        // ==================== SISTEMA DE IDIOMAS ====================
+        function setLanguage(lang) {
+            currentLang = lang;
+            
+            // Actualizar botones
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+            
+            // Traducir elementos con data-i18n
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                if (translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+            
+            // Traducir placeholders
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.dataset.i18nPlaceholder;
+                if (translations[lang][key]) {
+                    el.placeholder = translations[lang][key];
+                }
+            });
+            
+            // Actualizar año
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            
+            // Re-renderizar contenido dinámico
+            renderCatalogo();
+            updateFooterContact();
+            updateSloganUI();
+            
+            syncStorage();
+            showToast(translations[lang].texts_updated.replace("Contenido", lang === 'en' ? 'Language' : 'Idioma'));
+        }
+        function t(key) {
+            return translations[currentLang][key] || key;
+        }
+
+        // ==================== RENDERIZADO DE PRODUCTOS ====================
+        function renderCatalogo() {
+            const container = document.getElementById("productosContainer");
+            if (!container) return;
+            
+            if (productos.length === 0) {
+                container.innerHTML = `<div class="empty-state">
+                    <i class="fas fa-box-open"></i>
+                    <p>${currentLang === 'en' ? 'No products available yet' : 'Aún no hay productos disponibles'}</p>
+                </div>`;
+                return;
+            }
+            
+            container.innerHTML = "";
+            productos.forEach(prod => {
+                const card = document.createElement("div");
+                card.className = "product-card";
+                card.innerHTML = `
+                    <div class="product-img">
+                        <img src="${prod.imagen || 'https://placehold.co/400x300?text=Producto'}" 
+                             alt="${prod.nombre}" 
+                             onerror="this.src='https://placehold.co/400x300/94a3b8/white?text=Sin+imagen'; this.onerror=null;">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">${prod.nombre}</div>
+                        <div class="product-price">${prod.precio}</div>
+                        <div class="product-desc">${prod.descripcion}</div>
+                        <button class="btn-whatsapp" onclick="openWhatsApp('${prod.nombre}', '${prod.precio}')">
+                            <i class="fab fa-whatsapp"></i> ${t('consult_whatsapp')}
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function openWhatsApp(nombre, precio) {
+            const mensaje = `${currentLang === 'en' 
+                ? `Hi! I'm visiting Cel Bogotá website. I'm interested in: ${nombre} (${precio}). Could you give me more info?` 
+                : `Hola, vengo desde la web Cel Bogotá. Me interesa: ${nombre} (${precio}). ¿Podrían darme más información?`
+            }`;
+            const url = `https://wa.me/57${whatsappNumber}?text=${encodeURIComponent(mensaje)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+        // ==================== CARRUSEL AUTOMÁTICO ====================
+        function buildCarousel() {
+            const track = document.getElementById("carouselTrack");
+            if (!track) return;
+            
+            track.innerHTML = "";
+            const images = carruselImagenes.length > 0 ? carruselImagenes : ["https://placehold.co/1200x400/667eea/white?text=Cel+Bogota"];
+            
+            images.forEach((url, i) => {
+                const slide = document.createElement("div");
+                slide.className = "carousel-slide";
+                slide.innerHTML = `<img src="${url}" alt="Banner ${i+1}" loading="lazy" onerror="this.src='https://placehold.co/1200x400/94a3b8/white?text=Imagen+no+disponible'">`;
+                track.appendChild(slide);
+            });
+            
+            // Clonar primera imagen para efecto infinito
+            if (track.children.length > 0) {
+                track.appendChild(track.children[0].cloneNode(true));
+            }
+            
+            // Iniciar animación
+            startCarouselAnimation(track);
+        }
+
+        function startCarouselAnimation(track) {
+            if (autoInterval) clearInterval(autoInterval);
+            
+            const slides = track.children;
+            const totalRealSlides = carruselImagenes.length || 1;
+            let index = 0;
+            
+            autoInterval = setInterval(() => {
+                index++;
+                track.style.transition = "transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)";
+                track.style.transform = `translateX(-${index * 100}%)`;
+                
+                // Reset infinito
+                if (index >= totalRealSlides) {
+                    setTimeout(() => {
+                        track.style.transition = "none";
+                        index = 0;
+                        track.style.transform = "translateX(0)";
+                        setTimeout(() => {
+                            track.style.transition = "transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)";
+                        }, 50);
+                    }, 600);
+                }
+            }, 4500);
+        }
+        // ==================== ACTUALIZACIÓN DE UI ====================
+        function updateSloganUI() {
+            const el = document.getElementById("sloganDisplay");
+            if (el) el.textContent = slogan;
+        }
+
+        function updateFooterContact() {
+            const addressEl = document.getElementById("footerAddress");
+            const phoneEl = document.getElementById("footerPhone");
+            
+            if (addressEl) addressEl.textContent = direccion;
+            if (phoneEl) {
+                phoneEl.textContent = `+57 ${whatsappNumber.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3')}`;
+                phoneEl.href = `https://wa.me/57${whatsappNumber}`;
+            }
+            
+            // Actualizar mapa con coordenadas
+            updateGoogleMap();
+        }
+
+        function updateGoogleMap() {
+            const iframe = document.querySelector('.map-container iframe');
+            if (iframe && CONFIG.mapCoords) {
+                const [lat, lng] = CONFIG.mapCoords.split(',');
+                iframe.src = `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.642095043642!2d${lng}!3d${lat}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNMKwNDInMzkuNiJOIDc0wrAwNCcxOS4yIlc!5e0!3m2!1ses!2sco!4v1234567890!5m2!1ses!2sco`;
+            }
+        }
+
+        // ==================== NOTIFICACIONES TOAST ====================
+        function showToast(message) {
+            const existing = document.querySelector('.toast');
+            if (existing) existing.remove();
+            
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // ==================== SISTEMA DE LOGIN ADMIN ====================
+        function initAuth() {
+            const loginModal = document.getElementById("loginModal");
+            const adminModal = document.getElementById("adminModal");
+            const lockBtn = document.getElementById("adminLockBtn");
+            const closeLogin = document.getElementById("closeLoginBtn");
+            const closeAdmin = document.getElementById("closeAdminBtn");
+            const loginForm = document.getElementById("loginForm");
+            const loginError = document.getElementById("loginError");            const logoutBtn = document.getElementById("logoutBtn");
+
+            // Abrir modal de login
+            lockBtn.onclick = (e) => {
+                e.preventDefault();
+                if (isAdmin) {
+                    adminModal.style.display = "flex";
+                    renderAdminProductList();
+                    renderCarruselAdminList();
+                } else {
+                    loginModal.style.display = "flex";
+                    loginError.classList.remove('show');
+                    document.getElementById("adminEmail").value = "";
+                    document.getElementById("adminPassword").value = "";
+                }
+            };
+
+            // Cerrar modales
+            const closeModal = (modal) => {
+                modal.style.display = "none";
+            };
+
+            closeLogin.onclick = () => closeModal(loginModal);
+            closeAdmin.onclick = () => closeModal(adminModal);
+            
+            window.onclick = (e) => {
+                if (e.target.classList.contains('modal')) {
+                    e.target.style.display = "none";
+                }
+            };
+
+            // Procesar login
+            loginForm.onsubmit = (e) => {
+                e.preventDefault();
+                const email = document.getElementById("adminEmail").value.trim();
+                const password = document.getElementById("adminPassword").value;
+                
+                // Validación simple (⚠️ En producción usar backend con hashing)
+                if (email === CONFIG.adminEmail && password === CONFIG.adminPassword) {
+                    isAdmin = true;
+                    localStorage.setItem("celbogota_admin", "true");
+                    loginModal.style.display = "none";
+                    adminModal.style.display = "flex";
+                    showToast(t('login_success'));
+                    renderAdminProductList();
+                    renderCarruselAdminList();
+                } else {
+                    loginError.classList.add('show');
+                    // Shake animation
+                    loginError.parentElement.style.animation = 'shake 0.4s ease';                    setTimeout(() => {
+                        loginError.parentElement.style.animation = '';
+                    }, 400);
+                }
+            };
+
+            // Logout
+            logoutBtn.onclick = () => {
+                isAdmin = false;
+                localStorage.removeItem("celbogota_admin");
+                closeModal(adminModal);
+                showToast(t('logged_out'));
+            };
+
+            // Verificar sesión guardada
+            if (localStorage.getItem("celbogota_admin") === "true") {
+                isAdmin = true;
+            }
+        }
+
+        // ==================== PANEL ADMIN - PRODUCTOS ====================
+        function renderAdminProductList() {
+            const container = document.getElementById("listaProductosAdmin");
+            if (!container) return;
+            
+            if (productos.length === 0) {
+                container.innerHTML = `<div class="empty-state">
+                    <i class="fas fa-inbox"></i>
+                    <p>${currentLang === 'en' ? 'No products yet' : 'No hay productos aún'}</p>
+                </div>`;
+                return;
+            }
+            
+            container.innerHTML = "";
+            productos.forEach((prod, idx) => {
+                const item = document.createElement("div");
+                item.className = "product-item-admin";
+                item.innerHTML = `
+                    <div style="flex:1; min-width: 200px;">
+                        <strong>${prod.nombre}</strong><br>
+                        <small>${prod.precio} • ${prod.descripcion.substring(0, 60)}${prod.descripcion.length > 60 ? '...' : ''}</small>
+                    </div>
+                    <div class="admin-actions">
+                        <button class="btn-edit" onclick="editProduct(${idx})">
+                            <i class="fas fa-edit"></i> ${currentLang === 'en' ? 'Edit' : 'Editar'}
+                        </button>
+                        <button class="btn-delete" onclick="deleteProduct(${idx})">
+                            <i class="fas fa-trash"></i> ${currentLang === 'en' ? 'Delete' : 'Eliminar'}
+                        </button>
+                    </div>                `;
+                container.appendChild(item);
+            });
+        }
+
+        function editProduct(idx) {
+            const prod = productos[idx];
+            document.getElementById("prodNombre").value = prod.nombre;
+            document.getElementById("prodPrecio").value = prod.precio;
+            document.getElementById("prodDesc").value = prod.descripcion;
+            document.getElementById("prodImagen").value = prod.imagen || "";
+            
+            const btn = document.getElementById("agregarProductoBtn");
+            btn.dataset.editIdx = idx;
+            btn.innerHTML = `<i class="fas fa-sync"></i> ${t('add_product_btn').replace('Agregar', currentLang === 'en' ? 'Update' : 'Actualizar')}`;
+            
+            // Scroll al formulario
+            document.querySelector('#productosTab .form-group')?.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function deleteProduct(idx) {
+            if (confirm(currentLang === 'en' ? 'Delete this product?' : '¿Eliminar este producto?')) {
+                productos.splice(idx, 1);
+                syncStorage();
+                renderAdminProductList();
+                renderCatalogo();
+                showToast(t('product_deleted'));
+            }
+        }
+
+        // Agregar/Actualizar producto
+        document.getElementById("agregarProductoBtn").onclick = function() {
+            const nombre = document.getElementById("prodNombre").value.trim();
+            const precio = document.getElementById("prodPrecio").value.trim();
+            const desc = document.getElementById("prodDesc").value.trim();
+            let imagen = document.getElementById("prodImagen").value.trim();
+            
+            if (!nombre || !precio) {
+                showToast(t('required_fields'));
+                return;
+            }
+            
+            // Validar URL si se proporciona
+            if (imagen && !imagen.startsWith('http')) {
+                showToast(t('invalid_url'));
+                return;
+            }
+            
+            if (!imagen) {
+                imagen = `https://placehold.co/400x300/DC2626/white?text=${encodeURIComponent(nombre.substring(0, 15))}`;            }
+            
+            const editIdx = this.dataset.editIdx;
+            
+            if (editIdx !== undefined) {
+                // Actualizar existente
+                productos[editIdx] = { ...productos[editIdx], nombre, precio, descripcion: desc, imagen };
+                delete this.dataset.editIdx;
+                this.innerHTML = `<i class="fas fa-plus"></i> ${t('add_product_btn')}`;
+            } else {
+                // Nuevo producto
+                productos.push({
+                    id: Date.now(),
+                    nombre,
+                    precio,
+                    descripcion: desc,
+                    imagen
+                });
+            }
+            
+            syncStorage();
+            renderAdminProductList();
+            renderCatalogo();
+            
+            // Limpiar formulario
+            ["prodNombre", "prodPrecio", "prodDesc", "prodImagen"].forEach(id => {
+                document.getElementById(id).value = "";
+            });
+            
+            showToast(t('product_saved'));
+        };
+
+        // ==================== PANEL ADMIN - CARRUSEL ====================
+        function renderCarruselAdminList() {
+            const container = document.getElementById("imagenesCarruselList");
+            if (!container) return;
+            
+            container.innerHTML = `<strong>${currentLang === 'en' ? 'Current images:' : 'Imágenes actuales:'}</strong><br>`;
+            
+            if (carruselImagenes.length === 0) {
+                container.innerHTML += `<p style="color: var(--text-muted); margin: 10px 0;">${t('empty_carousel')}</p>`;
+                return;
+            }
+            
+            carruselImagenes.forEach((img, idx) => {
+                const div = document.createElement("div");
+                div.style.cssText = "margin: 8px 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;";
+                div.innerHTML = `
+                    <span style="font-weight: 500;">${idx + 1}.</span>
+                    <img src="${img}" class="img-preview" onerror="this.src='https://placehold.co/60x40/94a3b8/white?text=Error'">                    <span style="flex:1; min-width: 150px; font-size: 0.85rem; color: var(--text-muted); word-break: break-all;">
+                        ${img.substring(0, 50)}${img.length > 50 ? '...' : ''}
+                    </span>
+                    <button class="btn-delete" onclick="deleteCarouselImg(${idx})" style="padding: 6px 14px; font-size: 0.8rem;">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function deleteCarouselImg(idx) {
+            if (confirm(currentLang === 'en' ? 'Remove this image?' : '¿Eliminar esta imagen?')) {
+                carruselImagenes.splice(idx, 1);
+                syncStorage();
+                
+                // Reiniciar carrusel
+                if (autoInterval) clearInterval(autoInterval);
+                buildCarousel();
+                renderCarruselAdminList();
+                showToast(t('image_deleted'));
+            }
+        }
+
+        document.getElementById("agregarImgCarruselBtn").onclick = function() {
+            const newImg = document.getElementById("nuevaImgCarrusel").value.trim();
+            if (newImg && newImg.startsWith('http')) {
+                carruselImagenes.push(newImg);
+                syncStorage();
+                
+                if (autoInterval) clearInterval(autoInterval);
+                buildCarousel();
+                renderCarruselAdminList();
+                
+                document.getElementById("nuevaImgCarrusel").value = "";
+                showToast(t('image_added'));
+            } else {
+                showToast(t('invalid_url'));
+            }
+        };
+
+        document.getElementById("resetCarruselDefault").onclick = function() {
+            if (confirm(currentLang === 'en' ? 'Reset carousel to default images?' : '¿Restablecer carrusel a imágenes por defecto?')) {
+                carruselImagenes = [
+                    "https://images.pexels.com/photos/47261/pexels-photo-47261.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+                    "https://images.pexels.com/photos/699122/pexels-photo-699122.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+                    "https://images.pexels.com/photos/404280/pexels-photo-404280.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+                    "https://images.pexels.com/photos/607812/pexels-photo-607812.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+                    "https://images.pexels.com/photos/1092644/pexels-photo-1092644.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+                ];                syncStorage();
+                
+                if (autoInterval) clearInterval(autoInterval);
+                buildCarousel();
+                renderCarruselAdminList();
+                showToast(t('carousel_reset'));
+            }
+        };
+
+        // ==================== PANEL ADMIN - GUARDAR CONFIGURACIÓN ====================
+        document.getElementById("guardarTextosBtn").onclick = function() {
+            const newSlogan = document.getElementById("editarSlogan").value.trim();
+            const newWhats = document.getElementById("editarWhatsapp").value.trim();
+            const newDir = document.getElementById("editarDireccion").value.trim();
+            const newHorario = document.getElementById("editarHorario").value.trim();
+            
+            if (newSlogan) slogan = newSlogan;
+            if (newWhats) whatsappNumber = newWhats.replace(/\D/g, '');
+            if (newDir) direccion = newDir;
+            if (newHorario) horario = newHorario;
+            
+            syncStorage();
+            updateSloganUI();
+            updateFooterContact();
+            renderCatalogo();
+            showToast(t('texts_updated'));
+        };
+
+        document.getElementById("guardarConfigBtn").onclick = function() {
+            const newLang = document.getElementById("defaultLang").value;
+            const newCoords = document.getElementById("mapCoords").value.trim();
+            const newPass = document.getElementById("newPassword").value.trim();
+            
+            if (newLang !== currentLang) {
+                setLanguage(newLang);
+            }
+            
+            if (newCoords && /^-?\d+\.?\d*,-?\d+\.?\d*$/.test(newCoords)) {
+                CONFIG.mapCoords = newCoords;
+                updateGoogleMap();
+            }
+            
+            if (newPass && newPass.length >= 6) {
+                CONFIG.adminPassword = newPass; // ⚠️ En producción: enviar a backend con hash
+                showToast(currentLang === 'en' ? 'Password updated (demo only)' : 'Contraseña actualizada (demo)');
+            }
+            
+            syncStorage();
+            showToast(t('config_saved'));
+        };
+        // ==================== INICIALIZACIÓN ====================
+        function initTabs() {
+            document.querySelectorAll(".tab-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const tabId = btn.dataset.tab;
+                    
+                    // Actualizar botones
+                    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    
+                    // Mostrar pestaña
+                    document.querySelectorAll(".tab-pane").forEach(pane => pane.classList.remove("active-pane"));
+                    document.getElementById(`${tabId}Tab`).classList.add("active-pane");
+                    
+                    // Cargar datos específicos
+                    if (tabId === "carrusel") renderCarruselAdminList();
+                    if (tabId === "config") {
+                        document.getElementById("defaultLang").value = currentLang;
+                        document.getElementById("mapCoords").value = CONFIG.mapCoords;
+                    }
+                });
+            });
+        }
+
+        function init() {
+            // Cargar datos
+            loadStorageData();
+            
+            // Renderizar UI principal
+            renderCatalogo();
+            updateSloganUI();
+            updateFooterContact();
+            buildCarousel();
+            
+            // Inicializar funcionalidades
+            initAuth();
+            initTabs();
+            
+            // Pre-llenar campos admin
+            document.getElementById("editarSlogan").value = slogan;
+            document.getElementById("editarWhatsapp").value = whatsappNumber;
+            document.getElementById("editarDireccion").value = direccion;
+            document.getElementById("editarHorario").value = horario;
+            
+            // Establecer idioma inicial
+            setLanguage(currentLang);
+            
+            // Año actual
+            document.getElementById('currentYear').textContent = new Date().getFullYear();            
+            console.log("✅ Cel Bogotá - Sitio cargado correctamente");
+        }
+
+        // Iniciar cuando el DOM esté listo
+        document.addEventListener("DOMContentLoaded", init);
+
+        // Prevenir errores de consola por funciones globales
+        window.openWhatsApp = openWhatsApp;
+        window.editProduct = editProduct;
+        window.deleteProduct = deleteProduct;
+        window.deleteCarouselImg = deleteCarouselImg;
+        window.setLanguage = setLanguage;
+    </script>
+</body>
+</html>
