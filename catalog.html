@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Cel Bogotá - Catálogo Completo</title>
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/dipv76dpn/image/upload/v1776703331/IMG-20260420-WA0025.jpg_wqfen0.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/brands.css">
+  <link rel="stylesheet" href="assets/css/catalogo.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-container">
+      <div class="logo-area">
+        <a href="index.html">
+          <img class="logo-img" src="https://res.cloudinary.com/dipv76dpn/image/upload/v1776703331/IMG-20260420-WA0025.jpg_wqfen0.png" alt="Logo Cel Bogotá" onerror="this.onerror=null; this.src='https://placehold.co/200x200/DC2626/white?text=CB';">
+        </a>
+        <div class="brand">
+          <h1 data-i18n="brand_name">Cel Bogotá</h1>
+          <p data-i18n="brand_tagline">Tu mejor aliado en tecnología</p>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <div class="lang-toggle">
+          <button class="lang-btn active" data-lang="es">ES</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button class="theme-toggle" id="themeToggleBtn" title="Cambiar tema" aria-label="Cambiar tema">
+          <i class="fas fa-moon"></i>
+        </button>
+        <div class="admin-lock" id="adminLockBtn" title="Acceso Admin">
+          <i class="fas fa-lock"></i>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="catalogo-page">
+      <div class="page-header">
+        <a href="index.html" class="back-link">
+          <i class="fas fa-arrow-left"></i>
+          <span data-i18n="back_home">Volver al inicio</span>
+        </a>
+        <h1 id="pageTitle"><i class="fas fa-store"></i> <span data-i18n="full_catalog">Catálogo Completo</span></h1>
+      </div>
+
+      <div class="catalog-controls">
+        <div class="brand-filters">
+          <button class="filter-btn active" data-brand="all">
+            <span data-i18n="all_brands">Todas</span>
+          </button>
+        </div>
+        <div class="sort-control">
+          <label for="sortSelect" data-i18n="sort_by">Ordenar por:</label>
+          <select id="sortSelect">
+            <option value="default" data-i18n="sort_default">Predeterminado</option>
+            <option value="price-asc" data-i18n="price_asc">Precio: Menor a Mayor</option>
+            <option value="price-desc" data-i18n="price_desc">Precio: Mayor a Menor</option>
+            <option value="name-asc" data-i18n="name_asc">Nombre: A-Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="productos-grid" id="productosContainer"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-info">
+          <h4><i class="fas fa-headset"></i> <span data-i18n="contact_title">Contáctanos</span></h4>
+          <div class="footer-contact-list">
+            <div class="footer-contact-item">
+              <div class="footer-contact-icon red"><i class="fas fa-map-marker-alt"></i></div>
+              <div class="footer-contact-text">
+                <span data-i18n="label_address">Dirección</span>
+                <strong id="footerAddress">Cra 93D #138D - 19, Bogotá</strong>
+              </div>
+            </div>
+            <a href="https://wa.me/573236999706" id="footerPhone" target="_blank" rel="noopener" class="footer-contact-item">
+              <div class="footer-contact-icon green"><i class="fab fa-whatsapp"></i></div>
+              <div class="footer-contact-text">
+                <span data-i18n="label_whatsapp">WhatsApp</span>
+                <strong>+57 323 699 9706</strong>
+              </div>
+            </a>
+            <a href="https://facebook.com/CelBogotaOficial" target="_blank" rel="noopener" class="footer-contact-item">
+              <div class="footer-contact-icon blue"><i class="fab fa-facebook"></i></div>
+              <div class="footer-contact-text">
+                <span>Facebook</span>
+                <strong>/CelBogotaOficial</strong>
+              </div>
+            </a>
+            <div class="footer-contact-item">
+              <div class="footer-contact-icon yellow"><i class="fas fa-clock"></i></div>
+              <div class="footer-contact-text">
+                <span data-i18n="label_hours">Horario</span>
+                <strong data-i18n="hours">Lun-Sáb: 9:00 AM - 7:00 PM</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="footer-info">
+          <h4><i class="fas fa-map-marked-alt"></i> <span data-i18n="location_title">Nuestra Ubicación</span></h4>
+          <div class="map-container">
+            <iframe
+              src="https://maps.google.com/maps?q=4.7110,-74.0720&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="currentYear">2026</span> Cel Bogotá &mdash; <span data-i18n="rights">Todos los derechos reservados</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="loginModal" class="modal">
+    <div class="modal-content" style="max-width: 480px;">
+      <span class="close-modal" id="closeLoginBtn">&times;</span>
+      <h3 class="modal-title"><i class="fas fa-shield-alt"></i> <span data-i18n="admin_login">Acceso Administrativo</span></h3>
+      <p class="modal-subtitle" data-i18n="login_desc">Ingresa tus credenciales para gestionar el sitio</p>
+
+      <form id="loginForm" class="login-form">
+        <div class="form-group">
+          <label for="adminEmail"><i class="fas fa-envelope"></i> <span data-i18n="email_label">Correo electrónico</span></label>
+          <input type="email" id="adminEmail" placeholder="admin@celbogota.com" required>
+        </div>
+        <div class="form-group">
+          <label for="adminPassword"><i class="fas fa-key"></i> <span data-i18n="password_label">Contraseña</span></label>
+          <input type="password" id="adminPassword" placeholder="••••••••" required>
+        </div>
+        <p class="error-msg" id="loginError" data-i18n="login_error">Credenciales incorrectas. Intenta de nuevo.</p>
+        <button type="submit" class="btn-primary">
+          <i class="fas fa-sign-in-alt"></i> <span data-i18n="login_button">Ingresar</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/catalogo.js"></script>
+</body>
+</html>

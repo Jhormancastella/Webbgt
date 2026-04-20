@@ -1,0 +1,177 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cel Bogotá Admin</title>
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/dipv76dpn/image/upload/v1776703331/IMG-20260420-WA0025.jpg_wqfen0.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        <img src="https://res.cloudinary.com/dipv76dpn/image/upload/v1776703331/IMG-20260420-WA0025.jpg_wqfen0.png" alt="Logo">
+        <div>
+          <h2>Cel Bogotá</h2>
+          <p>Control Administrativo</p>
+        </div>
+      </div>
+
+      <nav class="admin-menu">
+        <button class="tab-btn active" data-tab="productos"><i class="fas fa-box"></i> Productos</button>
+        <button class="tab-btn" data-tab="marcas"><i class="fas fa-tags"></i> Marcas</button>
+        <button class="tab-btn" data-tab="textos"><i class="fas fa-pen"></i> Textos e información</button>
+        <button class="tab-btn" data-tab="carrusel"><i class="fas fa-images"></i> Carrusel</button>
+        <button class="tab-btn" data-tab="config"><i class="fas fa-gear"></i> Configuración</button>
+      </nav>
+
+      <div class="admin-sidebar-actions">
+        <button class="btn-edit" id="goStoreBtn"><i class="fas fa-store"></i> Ver tienda</button>
+        <button class="btn-delete" id="logoutBtn"><i class="fas fa-right-from-bracket"></i> Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-header">
+        <h1>Modo Admin</h1>
+        <p>Gestiona catálogo, textos, imágenes y configuración global en tiempo real.</p>
+      </header>
+
+      <section class="admin-content-card tab-pane active-pane" id="productosTab">
+        <div id="productFormCard" style="background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:20px;">
+          <h3 style="margin-bottom: 14px; color:var(--text);">Agregar / editar producto</h3>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Nombre del producto</label>
+              <input type="text" id="prodNombre" placeholder="Ej: iPhone 15 Pro">
+            </div>
+            <div class="form-group">
+              <label>Precio</label>
+              <input type="text" id="prodPrecio" placeholder="$ 3.200.000">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Descripción</label>
+            <textarea id="prodDesc" rows="2" placeholder="Características principales..."></textarea>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>URL de imagen</label>
+              <input type="url" id="prodImagen" placeholder="https://ejemplo.com/imagen.jpg">
+            </div>
+            <div class="form-group">
+              <label>Marca</label>
+              <select id="prodMarca">
+                <option value="auto">Auto detectar</option>
+              </select>
+            </div>
+          </div>
+          <div class="stack-actions">
+            <button class="btn-primary" id="agregarProductoBtn"><i class="fas fa-plus"></i> Agregar producto</button>
+            <button class="btn-edit" id="cancelEditBtn"><i class="fas fa-rotate-left"></i> Limpiar</button>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom: 12px;">Lista de productos</h3>
+        <div id="listaProductosAdmin"></div>
+      </section>
+
+      <section class="admin-content-card tab-pane" id="marcasTab">
+        <div id="marcaFormCard" style="background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:20px;">
+          <h3 style="margin-bottom:14px; color:var(--text);">Agregar / editar marca</h3>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Nombre de la marca</label>
+              <input type="text" id="marcaNombre" placeholder="Ej: OnePlus">
+            </div>
+            <div class="form-group">
+              <label>ID (sin espacios, minúsculas)</label>
+              <input type="text" id="marcaId" placeholder="Ej: oneplus">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>URL del logo (SVG o imagen)</label>
+            <input type="url" id="marcaLogo" placeholder="https://ejemplo.com/logo.svg">
+          </div>
+          <div id="marcaLogoPreview" style="margin-bottom:12px; display:none;">
+            <img id="marcaLogoImg" src="" alt="Preview" style="height:40px; object-fit:contain; background:#f1f5f9; padding:6px; border-radius:8px;">
+          </div>
+          <div class="stack-actions">
+            <button class="btn-primary" id="agregarMarcaBtn"><i class="fas fa-plus"></i> Agregar marca</button>
+            <button class="btn-edit" id="cancelMarcaBtn"><i class="fas fa-rotate-left"></i> Limpiar</button>
+          </div>
+        </div>
+        <h3 style="margin-bottom:12px;">Marcas activas</h3>
+        <div id="listaMarcasAdmin"></div>
+      </section>
+
+      <section class="admin-content-card tab-pane" id="textosTab">
+        <div class="form-group">
+          <label>Eslogan / bienvenida</label>
+          <input type="text" id="editarSlogan" placeholder="Tu mensaje principal aquí">
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>WhatsApp (sin +57)</label>
+            <input type="tel" id="editarWhatsapp" placeholder="3236999706">
+          </div>
+          <div class="form-group">
+            <label>Dirección</label>
+            <input type="text" id="editarDireccion" placeholder="Cra 93D #138D - 19, Bogotá">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Horario</label>
+          <input type="text" id="editarHorario" placeholder="Lun-Sáb: 9:00 AM - 7:00 PM">
+        </div>
+        <button class="btn-primary" id="guardarTextosBtn"><i class="fas fa-save"></i> Guardar contenido</button>
+      </section>
+
+      <section class="admin-content-card tab-pane" id="carruselTab">
+        <p style="margin-bottom: 14px; color: var(--text-muted);">Administra las imágenes del carrusel principal (URLs).</p>
+        <div class="form-group">
+          <input type="url" id="nuevaImgCarrusel" placeholder="https://ejemplo.com/banner.jpg">
+        </div>
+        <div class="stack-actions" style="margin-bottom: 16px;">
+          <button id="agregarImgCarruselBtn" class="btn-primary"><i class="fas fa-plus"></i> Agregar imagen</button>
+          <button id="resetCarruselDefault" class="btn-edit"><i class="fas fa-undo"></i> Restablecer por defecto</button>
+        </div>
+        <div id="imagenesCarruselList"></div>
+      </section>
+
+      <section class="admin-content-card tab-pane" id="configTab">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Idioma predeterminado</label>
+            <select id="defaultLang">
+              <option value="es">Español</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Correo admin</label>
+            <input type="email" id="adminEmailConfig" placeholder="admin@celbogota.com">
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Coordenadas mapa</label>
+            <input type="text" id="mapCoords" placeholder="4.7110,-74.0720">
+          </div>
+          <div class="form-group">
+            <label>Nueva contraseña admin</label>
+            <input type="password" id="newPassword" placeholder="Mínimo 6 caracteres">
+          </div>
+        </div>
+        <button class="btn-primary" id="guardarConfigBtn"><i class="fas fa-cog"></i> Guardar configuración</button>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="assets/js/admin.js"></script>
+</body>
+</html>
